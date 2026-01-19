@@ -1,0 +1,27 @@
+<header class="header">
+  <div class="container header-content">
+    <a routerLink="/" class="logo"> <span class="leaf-icon">🌱</span> Todo Plantas </a>
+
+    <nav class="nav-links">
+      
+      @if (authService.isAdmin()) {
+      <a routerLink="/admin" class="nav-btn">🛠️ Admin Panel</a>
+      }
+
+      
+      @if (authService.isAuthenticated()) {
+      <span class="nav-btn user-info"> 👤 {{ authService.getCurrentUser()?.email }} </span>
+      <button (click)="onLogout()" class="nav-btn logout-btn">Cerrar Sesión</button>
+      } @else {
+      <a routerLink="/login" class="nav-btn">👤 Login</a>
+      }
+
+      
+      <a routerLink="/cart" class="cart-link">
+        🛒 Carrito @if (cartService.totalItems() > 0) {
+        <span class="badge">{{ cartService.totalItems() }}</span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>

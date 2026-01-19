@@ -1,0 +1,65 @@
+<div class="cart-container">
+    <h1>Tu Carrito de Compras</h1>
+
+    @if (cartService.cartItems().length === 0) {
+    <div class="empty-cart">
+        <p>Tu carrito está vacío.</p>
+        <a routerLink="/" class="continue-btn">Continuar comprando</a>
+    </div>
+    } @else {
+    <div class="cart-items">
+        @for (item of cartService.cartItems(); track item.plant.id) {
+        <div class="cart-item">
+            <img [src]="item.plant.imageUrl" [alt]="item.plant.name" class="item-img">
+            <div class="item-details">
+                <h3>{{ item.plant.name }}</h3>
+                <p class="unit-price">S/ {{ item.plant.price.toFixed(2) }}</p>
+            </div>
+            <div class="quantity-controls">
+                <button (click)="decreaseQuantity(item.plant.id, item.quantity)">-</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="increaseQuantity(item.plant.id, item.quantity)">+</button>
+            </div>
+            <div class="item-total">
+                S/ {{ (item.plant.price * item.quantity).toFixed(2) }}
+            </div>
+            <button class="remove-btn" (click)="remove(item.plant.id)">×</button>
+        </div>
+        }
+    </div>
+
+    <div class="payment-section">
+        <h2>Método de Pago</h2>
+        <div class="payment-methods">
+            @for (method of paymentMethods; track method.id) {
+            <div 
+                class="payment-card" 
+                [class.active]="selectedPaymentMethod === method.id"
+                (click)="selectPaymentMethod(method.id)">
+                <span class="payment-icon">{{ method.icon }}</span>
+                <span class="payment-name">{{ method.name }}</span>
+                @if (selectedPaymentMethod === method.id) {
+                    <span class="check-icon">✓</span>
+                }
+            </div>
+            }
+        </div>
+
+        @if (selectedPaymentMethod === 'qr') {
+        <div class="qr-container">
+            <p>Escanea este código para pagar:</p>
+            <img [src]="qrCodeUrl" alt="Código QR de pago" class="qr-code">
+            <p class="qr-total">Total a pagar: S/ {{ cartService.totalPrice().toFixed(2) }}</p>
+        </div>
+        }
+    </div>
+
+    <div class="cart-summary">
+        <div class="total-row">
+            <span>Total</span>
+            <span class="total-amount">S/ {{ cartService.totalPrice().toFixed(2) }}</span>
+        </div>
+        <button class="checkout-btn" (click)="checkout()">Finalizar compra</button>
+    </div>
+    }
+</div>

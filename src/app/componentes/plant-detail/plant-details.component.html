@@ -1,0 +1,22 @@
+@if (plant(); as p) {
+<div class="detail-container">
+    <a routerLink="/plant" class="back-link">← Volver al catálogo</a>
+    <div class="detail-content">
+        <div class="detail-image">
+            <img [src]="p.imageUrl" [alt]="p.name">
+        </div>
+        <div class="detail-info">
+            <span class="type-badge">{{ p.tipo }}</span>
+            <h1>{{ p.name }}</h1>
+            <p class="description">{{ p.description }}</p>
+            <p class="price">S/ {{ p.price.toFixed(2) }}</p>
+            <button (click)="addToCart()" class="add-btn">Añadir al carrito</button>
+        </div>
+    </div>
+</div>
+} @else {
+<div class="not-found">
+    <h2>Planta no encontrada</h2>
+    <a routerLink="/plant" class="back-link">Volver al catálogo</a>
+</div>
+}

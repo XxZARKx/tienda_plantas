@@ -1,0 +1,16 @@
+<div class="catalog-header">
+    <h1>Descubre tu planta perfecta</h1>
+    <div class="filters">
+        @for (category of categories; track category) {
+        <button [class.active]="selectedCategory() === category" (click)="filter(category)">
+            {{ category }}
+        </button>
+        }
+    </div>
+</div>
+
+<div class="plant-grid">
+    @for (plant of filteredPlants; track plant.id) {
+    <app-plant-card [plant]="plant"></app-plant-card>
+    }
+</div>

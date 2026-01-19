@@ -1,0 +1,14 @@
+<div class="plant-card">
+    <div class="image-container" [routerLink]="['/plant', plant.id]">
+        <img [src]="plant.imageUrl" [alt]="plant.name">
+        <span class="tag">{{ plant.tipo }}</span>
+    </div>
+    <div class="content">
+        <h3 [routerLink]="['/plant', plant.id]" class="plant-name">{{ plant.name }}</h3>
+        <p class="description">{{ plant.description }}</p>
+        <div class="footer">
+            <span class="price">S/ {{ plant.price.toFixed(2) }}</span>
+            <button (click)="addToCart()" class="add-btn">Añadir al carrito</button>
+        </div>
+    </div>
+</div>
